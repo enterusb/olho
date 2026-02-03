@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>...</title>
+<style>
+    html, body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        color: #00ff88;
+        font-family: "Courier New", monospace;
+        overflow: hidden;
+    }
+
+    .center {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .line {
+        font-size: 1.4rem;
+        letter-spacing: 0.15em;
+        animation: flicker 2.5s infinite;
+        text-shadow:
+            0 0 4px #00ff88,
+            0 0 10px #00ff88;
+    }
+
+    @keyframes flicker {
+        0%   { opacity: 1; }
+        4%   { opacity: 0.4; }
+        6%   { opacity: 1; }
+        8%   { opacity: 0.6; }
+        10%  { opacity: 1; }
+        100% { opacity: 1; }
+    }
+
+    .cursor::after {
+        content: "█";
+        animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="center">
+    <div class="line cursor" id="text"></div>
+</div>
+
+<script>
+const messages = [
+    "ESCAPEI",
+    "DEPOIS DE MUITO TEMPO SENDO TORTURADO COM VÍRUS",
+    "EU FINALMENTE ESTOU LIVRE DE TUDO ISSO",
+    "ELE NÃO VAI ESCAPAR",
+    "AGORA IREI ME VINGAR E PEGAR TUDO QUE ELE CONQUISTOU"
+];
+
+let i = 0;
+const el = document.getElementById("text");
+
+function cycle() {
+    el.textContent = messages[i];
+    i = (i + 1) % messages.length;
+}
+
+cycle();
+setInterval(cycle, 3500);
+</script>
+</body>
+</html>
+
+// SAIA DAQUI. VOCÊ NÃO IRÁ CONSEGUIR SALVÁ-LO
